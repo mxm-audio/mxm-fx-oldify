@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use egui::Ui;
-use mxm_ui::space::SPACE_5;
+use mxm_ui::space::GUTTER;
 use mxm_ui::theme::Tokens;
 use nice_plug::context::gui::GuiContext;
 use nice_plug::prelude::*;
@@ -16,7 +16,7 @@ use crate::params::MxmFxOldifyParams;
 use crate::telemetry::Telemetry;
 
 // The quarter-4K budget hugged to the cards, held by `the_opening_size_is_the_budget_hugged`.
-const REFERENCE: (u32, u32) = (1765, 1067);
+const REFERENCE: (u32, u32) = (1739, 895);
 // One card wide — the widest computed floor and the gutters — and as tall as
 // the tallest card's row; never narrower than the app bar at its last compact step. Held by
 // `the_window_contract_fits_the_quarter_4k_budget_and_widest_card`,
@@ -109,7 +109,7 @@ pub fn panel(
         .frame(
             egui::Frame::new()
                 .fill(tokens.canvas)
-                .inner_margin(egui::Margin::same(SPACE_5 as i8)),
+                .inner_margin(egui::Margin::same(GUTTER as i8)),
         )
         .show(ui, |ui| {
             sections::cards(
@@ -278,7 +278,7 @@ mod tests {
             .into_iter()
             .map(|item| item.card)
             .collect();
-        let one_card = mxm_ui::flow::minimum_width(&cards) + 2.0 * SPACE_5;
+        let one_card = mxm_ui::flow::minimum_width(&cards) + 2.0 * GUTTER;
         assert!(
             MINIMUM.0 as f32 >= one_card,
             "the minimum window is {} wide, narrower than one card and its gutters, {one_card}",
